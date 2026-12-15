@@ -12,11 +12,7 @@ body{margin:0;background:linear-gradient(160deg,#fff5f8,#ffe7f0);font-family:Geo
 /* Soft floating hearts in the background */
 .floating-hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
 .floating-hearts span{position:absolute;bottom:-50px;color:#e99ab9;opacity:0;animation:floatUp linear infinite}
-.floating-hearts span:nth-child(1){left:8%;font-size:20px;animation-duration:17s;animation-delay:0s}
-.floating-hearts span:nth-child(2){left:24%;font-size:14px;animation-duration:21s;animation-delay:4s}
-.floating-hearts span:nth-child(3){left:47%;font-size:24px;animation-duration:19s;animation-delay:2s}
-.floating-hearts span:nth-child(4){left:69%;font-size:16px;animation-duration:22s;animation-delay:7s}
-.floating-hearts span:nth-child(5){left:88%;font-size:22px;animation-duration:18s;animation-delay:5s}
+.floating-hearts span{will-change:transform,opacity;text-shadow:0 2px 8px #e99ab955}
 @keyframes floatUp{0%{transform:translateY(0) rotate(0deg);opacity:0}12%{opacity:.55}85%{opacity:.45}100%{transform:translateY(-115vh) rotate(28deg);opacity:0}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 @keyframes softPop{0%{opacity:0;transform:scale(.94)}70%{transform:scale(1.015)}100%{opacity:1;transform:scale(1)}}
@@ -50,7 +46,11 @@ footer{text-align:center;font: .8rem Arial,sans-serif;color:#b66d8b;padding:15px
 </style>
 </head>
 <body>
-<div class="floating-hearts" aria-hidden="true"><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span></div>
+<div class="floating-hearts" aria-hidden="true">
+  <span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span>
+  <span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span>
+  <span>♡</span><span>♡</span><span>♡</span><span>♡</span>
+</div>
 <main>
 <header>
   <div style="font-size:1.5rem;color:#d65a8d">♡ ✧ ♡</div>
@@ -125,6 +125,16 @@ footer{text-align:center;font: .8rem Arial,sans-serif;color:#b66d8b;padding:15px
 <footer>Made especially for Abeer · ♡</footer>
 </main>
 <script>
+// Randomize the floating hearts so some are tiny and others are much bigger.
+document.querySelectorAll(".floating-hearts span").forEach((heart)=>{
+  const size = 12 + Math.random() * 30;
+  heart.style.left = (Math.random() * 96) + "%";
+  heart.style.fontSize = size + "px";
+  heart.style.animationDuration = (15 + Math.random() * 13) + "s";
+  heart.style.animationDelay = (-Math.random() * 24) + "s";
+  heart.style.opacity = 0;
+});
+
 const notes=[
 ["When you miss me","Even when we're far apart, you're never forgotten. I hope you remember that someone is always thinking of you."],
 ["When you feel sad","You don't have to pretend to be okay all the time. You deserve patience, kindness and happiness. I hope tomorrow is gentler with you."],
