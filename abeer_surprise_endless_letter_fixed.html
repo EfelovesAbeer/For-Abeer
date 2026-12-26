@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff0f5">
+<title>A Little World for my Abeer ♡</title>
+<style>
+:root{--pink:#fff0f5;--deep:#c04478;--text:#94516f;--pale:#ffe1ec;--paper:#fff9fc}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#fff5f8,#ffe7f0);font-family:Georgia,"Times New Roman",serif;color:var(--text);min-height:100vh;overflow-x:hidden}
+/* Soft floating hearts in the background */
+.floating-hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.floating-hearts span{position:absolute;bottom:-50px;color:#e99ab9;opacity:0;animation:floatUp linear infinite}
+.floating-hearts span{will-change:transform,opacity;text-shadow:0 2px 8px #e99ab955}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0deg);opacity:0}12%{opacity:.55}85%{opacity:.45}100%{transform:translateY(-115vh) rotate(28deg);opacity:0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes softPop{0%{opacity:0;transform:scale(.94)}70%{transform:scale(1.015)}100%{opacity:1;transform:scale(1)}}
+@keyframes gentleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+main{width:min(760px,92%);margin:28px auto;padding:22px;background:rgba(255,255,255,.72);border:1px solid #f7cddd;border-radius:28px;box-shadow:0 12px 40px #c0447818;animation:fadeUp .9s ease both}
+header{text-align:center;padding:16px 8px 24px}
+h1,h2{color:var(--deep);font-weight:normal}
+h1{font-size:clamp(2rem,7vw,3rem);margin:8px 0}
+h2{font-size:1.55rem}
+.hero{width:100%;height:190px;object-fit:cover;border-radius:20px;background:#ffe1ec;animation:softPop 1.1s .15s both}
+.sub{font-family:Arial,sans-serif;font-size:.96rem}
+.pill{display:inline-block;background:#ffe1ec;color:#b94376;padding:7px 13px;border-radius:99px;font: .8rem Arial,sans-serif;margin-top:10px}
+button{border:0;border-radius:14px;padding:13px 17px;background:#d65a8d;color:white;font-size:1rem;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease,background .25s ease;box-shadow:0 4px 12px #c0447818}
+button:hover{filter:brightness(.98);transform:translateY(-3px);box-shadow:0 8px 18px #c0447825}button:active{transform:scale(.97)}
+button.secondary{background:#fff0f5;color:#b94376;border:1px solid #f3bfd2}
+button:focus-visible{outline:3px solid #a42d65;outline-offset:3px}
+.panel{background:var(--paper);border-radius:20px;padding:20px;margin:12px 0;line-height:1.7;box-shadow:0 5px 18px #c044780b}
+.center{text-align:center}
+.hidden{display:none!important}.page:not(.hidden){animation:fadeUp .45s ease both}#locked:not(.hidden){animation:softPop .65s ease both}#ending:not(.hidden)>div{animation:gentleFloat 3s ease-in-out infinite}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.menu button{background:var(--pale);color:var(--deep);min-height:112px;font-family:Arial,sans-serif;animation:fadeUp .65s both}.menu button:nth-child(2){animation-delay:.08s}.menu button:nth-child(3){animation-delay:.16s}.menu button:nth-child(4){animation-delay:.24s}
+.menu strong{display:block;font-family:Georgia,serif;font-size:1.12rem;margin:5px}
+.menu small{color:var(--text)}
+.endless-wrap{margin:4px 0 20px}
+.endless-button{display:block;width:100%;min-height:92px;padding:20px 18px;
+  background:linear-gradient(135deg,#e76b9c,#c04478);color:#fff;
+  border:1px solid #f6b5cf;border-radius:20px;font-family:Georgia,serif;
+  font-size:clamp(1.15rem,4vw,1.55rem);font-weight:bold;letter-spacing:.01em;
+  box-shadow:0 9px 24px #c0447830;animation:softPop .8s .32s both}
+.endless-button span{display:block;font-size:1.8rem;margin-bottom:5px}
+.endless-button small{display:block;color:#fff4f8;font: .82rem Arial,sans-serif;margin-top:6px}
+#endless{line-height:1.85}
+#endless p{margin:0 0 1.15em}
+#endless .letter-signoff{color:var(--deep);font-weight:bold;font-size:1.08rem}
+
+.note{background:#ffeaf2;border-radius:15px;padding:13px;margin:10px 0;animation:fadeUp .5s both;transition:transform .25s ease,box-shadow .25s ease}.note:hover{transform:translateY(-2px);box-shadow:0 6px 14px #c0447818}
+.note button{padding:8px 12px;font-size:.9rem}
+.note p{margin:12px 0 2px}.note p:not(.hidden){animation:fadeUp .35s ease both}
+.back{width:100%;margin-top:12px}
+footer{text-align:center;font: .8rem Arial,sans-serif;color:#b66d8b;padding:15px 0 4px}
+@media(max-width:440px){main{padding:14px;margin:12px auto}.menu{gap:8px}.menu button{padding:10px 6px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.floating-hearts{display:none}}
+</style>
+</head>
+<body>
+<div class="floating-hearts" aria-hidden="true">
+  <span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span>
+  <span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span>
+  <span>♡</span><span>♡</span><span>♡</span><span>♡</span>
+</div>
+<main>
+<header>
+  <div style="font-size:1.5rem;color:#d65a8d">♡ ✧ ♡</div>
+  <h1>A little world for my Abeer</h1>
+  <img class="hero" src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1200&q=80" alt="Soft pink romantic flowers">
+  <p class="sub">I made something special just for you...</p>
+  <span class="pill">I love you ♡</span>
+</header>
+
+<section id="locked" class="panel center">
+  <h2>Surprise baby! ❤️</h2>
+  <p>A little corner of the internet made especially for you.</p>
+  <button id="openBtn">Open your surprise ♡</button>
+  <p class="sub">Made with love, especially for you.</p>
+</section>
+
+<section id="content" class="hidden">
+  <div class="panel center">
+    <h2>Your special little menu</h2>
+    <p class="sub">Every little button has something waiting for you.</p>
+  </div>
+  <nav class="menu" aria-label="Surprise menu">
+    <button data-page="letter"><span style="font-size:1.7rem">💌</span><strong>A letter for you</strong><small>Something from my heart</small></button>
+    <button data-page="notes"><span style="font-size:1.7rem">🎀</span><strong>Little notes</strong><small>Open when you need one</small></button>
+    <button data-page="reasons"><span style="font-size:1.7rem">💕</span><strong>Why you're special</strong><small>A few little reminders</small></button>
+    <button data-page="ending"><span style="font-size:1.7rem">🌷</span><strong>One last surprise</strong><small>Save this for last</small></button>
+  </nav>
+  <div class="endless-wrap">
+    <button class="endless-button" data-page="endless">
+      <span>♡ ∞ ♡</span>
+      My love for you is endless❤️
+      <small>A longer letter, just for you · open when you have time</small>
+    </button>
+  </div>
+
+  <section id="home" class="panel center page">
+    <h2>Take your time my love ♡</h2>
+    <p>Every little button has something special waiting for you.</p>
+    <div style="color:#c04478;font-size:1.3rem">♡ ♡ ♡</div>
+  </section>
+
+  <section id="letter" class="panel page hidden">
+    <h2>Dear Abeer, 💌</h2>
+    <p>I wanted to make something that belongs just to you.</p>
+    <p>Sometimes I don't think words are enough to explain how much someone can mean to another person. But I still want to try.</p>
+    <p>Thank you for the memories, the laughter, the conversations and all the little moments that make our relationship ours.</p>
+    <p>I hope you never forget how special you are to me. I don't need every day to be perfect. I just want us to keep growing, learning and making beautiful memories together.</p>
+    <p><strong>You have a very special place in my world.</strong></p>
+    <p style="color:#c04478"><strong>With all my love, ♡</strong></p>
+  </section>
+
+<section id="endless" class="panel page hidden">
+  <h2>My love for you is endless ❤️</h2>
+  <p>Dear Abeer, my love,</p>
+  <p>I have tried so many times to find the right words for you. I have started sentences, changed them, made them longer, and then wondered whether any of them could possibly explain what I feel. The truth is that I could fill pages and pages and still reach the end knowing I had only managed to share a small part of it. I could read a million books, borrow every beautiful sentence ever written, and collect every word in every language, but I still don't think they would be enough to hold everything I want you to know. My love for you is bigger than the words I know how to use. That is why I made this little place for you: not because a website or a letter could contain all of it, but because I wanted to give you something you could open and return to whenever you wanted a reminder of how much you mean to me.</p>
+  <p>Sometimes I wish you could see yourself through my eyes for just a moment. Maybe then you would understand why the smallest things about you can stay in my thoughts for so long. It isn't only the big moments or the special occasions. It is the ordinary things too: a conversation that makes me smile afterwards, a silly joke, a little update about your day, the way one message can turn an otherwise normal moment into something I want to remember. It is the fact that I get to know you more with time, and that there are still things to learn, stories to hear, and memories we haven't made yet. You are not special to me because you have to do something extraordinary every day. You are special because you are you.</p>
+  <p>I want you to know how thankful I am that our paths crossed. Out of all the people we could have met, all the conversations that could have happened, and all the turns life could have taken, somehow we found each other. I don't take that for granted. I am grateful for every moment that brought us here, even the moments that were confusing or difficult, because they are part of the story we have lived. When I look back at everything we went through to reach this point, I can honestly say that getting to share this part of life with you has made the journey meaningful. I would not trade the memories, the lessons, or the chance to know you for some imaginary easier story. I am glad that it is our story.</p>
+  <p>That does not mean every part of the journey was easy, or that I would ever want us to pretend difficult moments did not matter. We are two people learning each other, learning ourselves, and learning how to care for one another better. We can misunderstand things. We can have days when we do not know exactly what to say. We can get things wrong and then try again with more patience. What matters to me is that we keep treating each other with kindness and respect, that we listen instead of assuming, and that we make room for both of us to be honest. I don't expect perfection from you, and I hope you never feel that you have to be perfect for me. I want the real you, with your happy days, quiet days, worries, hopes, strengths, and little quirks.</p>
+  <p>I am proud of the moments when we have tried to understand each other. I am grateful for the times we have chosen a conversation instead of letting a misunderstanding speak for us. I value the laughter that has helped a hard day feel lighter, and the calm moments when we could simply be ourselves. Even the small steps matter. A relationship is not made only of grand gestures; it is made from the everyday choices to be considerate, to be truthful, to apologize when needed, to forgive thoughtfully, and to keep showing up in ways that are healthy for both people. I want to keep learning how to love you well, not just saying that I love you.</p>
+  <p>When I say I would never trade what we have for anything, I mean that the place you hold in my life is something I treasure. I would not exchange our memories for a different version of the past. I would not swap the chance to know you for something that looks easier from the outside. I am thankful for the way our story has unfolded and for the future moments we still have the opportunity to create. I want to collect more of those moments: the funny ones that become inside jokes, the peaceful ones that need no explanation, the exciting ones we talk about afterwards, and the simple ones that might seem unimportant to anyone else but mean something to us.</p>
+  <p>There are so many things I appreciate about you, and I hope I remember to tell you them often. I appreciate your presence. I appreciate the parts of your personality that make you unmistakably yourself. I appreciate your thoughts, your opinions, your humour, and the things you get excited about. I want to hear about the things that matter to you, even when they are small details from an ordinary day. I want to celebrate your achievements without making them feel like the only reasons you deserve praise. I want to encourage your dreams while remembering that they belong to you. I want you to have space to grow, explore, change your mind, and become even more yourself.</p>
+  <p>I hope you always feel free to be honest with me. You do not have to hide a difficult mood just to keep everything pleasant. You do not have to pretend to like something because you think I might prefer it. Your feelings and boundaries matter. Your own life, interests, friendships, goals, and time matter too. Loving you should add warmth to your life, not make it smaller. I want us to support each other while still being two whole people. I want to be someone who listens, who respects your choices, who can laugh with you, and who can admit when I need to do better. You deserve care that feels safe, steady, and freely given.</p>
+  <p>I wish I could put every good memory into a little glass jar and hand it to you. I would include the conversations that went on longer than expected, the moments when we made each other laugh, the unexpected sweet things, and the times when simply knowing you were there meant a lot. I would add the memories that only make sense to us, because those are part of what makes our relationship ours. I would leave room in the jar too, because there are so many unwritten moments ahead of us. We have not heard every story, shared every joke, or discovered every little thing that will one day make us say, 'Remember when?'</p>
+  <p>Sometimes the most honest thing I can say is simply that I am glad you are in my life. I am glad I get to call you my girlfriend. I am glad that I have someone whose day I want to hear about, whose happiness I want to celebrate, and whose thoughts I want to understand. I am glad that we can make something meaningful out of messages, calls, shared time, and all the little ways we stay connected. Distance or a busy day cannot erase the fact that I care about you. Even when we are doing separate things, I can still be grateful that you are part of my world.</p>
+  <p>I want a future that is built from more than promises written in a pretty letter. I want it to be built from patience, trust, honesty, laughter, and actions that match the words. I want to keep making plans that excite us, supporting the things each of us hopes to do, and finding ways to make ordinary days feel special. I want us to look back one day and recognise how much we learned, how much we grew, and how many lovely memories we made along the way. I cannot predict every detail of tomorrow, but I can tell you what I hope to bring into it: care, respect, effort, and a sincere wish to keep choosing this relationship together.</p>
+  <p>If I could give you one reminder to keep close, it would be this: you do not have to earn your place in my heart by being cheerful, available, impressive, or endlessly strong. You matter on the days when you feel confident and on the days when you doubt yourself. You matter when you have lots to say and when you need quiet. You matter when everything is going well and when life feels complicated. I hope I can help you remember that you are worthy of kindness simply because you are a person deserving of it, and because you are someone I love very much.</p>
+  <p>I know that saying 'I would do anything for you' can sound enormous, but what I want most is not some dramatic gesture. I want to be here in the everyday sense: to care about how you are doing, to listen carefully, to stand beside you when things are hard, to celebrate your wins, and to keep building a relationship where we both feel respected and supported. I don't want a love measured by how much either of us would sacrifice. I want one measured by how well we help each other live, grow, and feel understood. I want a long future of being alive for the little moments with you, not a grand statement that takes those moments away.</p>
+  <p>I hope you never underestimate how much happiness can live in something small. A message from you can make me pause and smile. A shared joke can become a memory I replay. Hearing about something you enjoyed can make me happy simply because it mattered to you. I want to keep noticing these details rather than rushing past them. I want to keep asking about your day and actually listening to the answer. I want to learn which things comfort you, which things make you laugh, what you are curious about, and what you hope to experience. I want to know you as you are, not as an idea I have made up.</p>
+  <p>Thank you for letting me be part of your life. Thank you for the time you give me, the things you share, the patience you show, and the ways you let me know you. Thank you for every time you have made an ordinary day feel a little brighter. Thank you for the memories we already have and for the possibility of all the ones still ahead. I know that no letter can repay that or fully describe it. Still, I wanted to try, because you deserve to hear appreciation out loud, not just have me assume you already know.</p>
+  <p>If there are days when this letter feels too long to read, I hope you remember its simplest message: I love you, Abeer. I am grateful for you. I am glad we made it to this point. Everything we learned and everything we worked through has helped shape a story I treasure. I would not trade the chance to share this part of my life with you. I cannot fit all my feelings into a million books, let alone one page on a little website, but I can keep showing you through the way I treat you. I can keep making time, speaking honestly, listening, learning, and finding new ways to remind you that you are loved.</p>
+  <p>I hope this little surprise makes you feel appreciated. I hope it gives you a reason to smile, and I hope you return to it whenever you want to remember how much you mean to me. There is no hidden test and no expectation attached to it. It is simply a gift: a small collection of words from someone who is very thankful that you are here. You do not need to find the perfect response. You do not need to say anything in return. Just knowing that you read it and felt even a little of the care behind it would mean a lot.</p>
+  <p>Here is to the story we have already lived, the lessons we carry, and the memories we have yet to make. Here is to more laughter, more honest conversations, more kindness, more adventures, and more ordinary days that become precious because we shared them. Here is to giving each other room to grow and choosing to meet each other with respect. I am excited for all the little chapters that have not been written yet.</p>
+  <p>I love you more than I know how to explain, and I will probably spend a very long time trying to find new ways to say it. A million books would still leave pages blank. A thousand letters would still leave feelings unwritten. So let this one stand as a beginning, not a limit. My words may run out, but my gratitude for you does not. I am so glad you are in my life, Abeer. I would not trade this for anything.</p>
+  <p>Always with love,</p>
+  <p class="letter-signoff">Yours, with all my love. ♡</p>
+</section>\n\n  <section id="notes" class="panel page hidden">
+    <h2>Open a little note 🎀</h2>
+    <div id="notesList"></div>
+  </section>
+
+  <section id="reasons" class="panel page hidden">
+    <h2>A few reasons you're special 💗</h2>
+    <ol>
+      <li>Your smile makes ordinary moments memorable.</li>
+      <li>I love the little things we share.</li>
+      <li>You make me appreciate the smallest moments.</li>
+      <li>I love discovering new things about you.</li>
+      <li>I'm grateful for the memories we're creating.</li>
+      <li>You deserve to feel appreciated every single day.</li>
+      <li>There's nobody like you.</li>
+    </ol>
+  </section>
+
+  <section id="ending" class="panel page hidden center">
+    <div style="font-size:4rem">🌷💗🌷</div>
+    <h2>One last thing, my dear...</h2>
+    <h1 style="font-size:2.1rem">I choose you. ♡</h1>
+    <p>Out of all the little surprises I could make, my favourite thing will always be making memories with you.</p>
+    <p><strong>This little world is yours. 💗</strong></p>
+  </section>
+  <button id="backBtn" class="secondary back hidden">↩ Back to the secret menu</button>
+</section>
+<footer>Made especially for my Abeer · ♡</footer>
+</main>
+<script>
+// Randomize the floating hearts so some are tiny and others are much bigger.
+document.querySelectorAll(".floating-hearts span").forEach((heart)=>{
+  const size = 12 + Math.random() * 30;
+  heart.style.left = (Math.random() * 96) + "%";
+  heart.style.fontSize = size + "px";
+  heart.style.animationDuration = (15 + Math.random() * 13) + "s";
+  heart.style.animationDelay = (-Math.random() * 24) + "s";
+  heart.style.opacity = 0;
+});
+
+const notes=[
+["When you miss me","Even when we're far apart, you're never forgotten. I hope you remember that someone is always thinking of you."],
+["When you feel sad","You don't have to pretend to be okay all the time. You deserve patience, kindness and happiness. I hope tomorrow is gentler with you."],
+["A little reminder","You are appreciated more than you probably realise. Never forget how much you matter."],
+["My favourite thing","It's not one particular thing. It's all the little moments, the conversations and the memories we keep making together."],
+["One promise","I want to keep making memories with you, laughing with you and choosing to understand you, even on difficult days."]
+];
+const list=document.getElementById("notesList");
+notes.forEach(([title,message])=>{
+ const wrap=document.createElement("div");wrap.className="note";
+ const btn=document.createElement("button");btn.className="secondary";btn.textContent="Open ♡";
+ const heading=document.createElement("strong");heading.textContent=title;
+ const p=document.createElement("p");p.textContent=message;p.classList.add("hidden");
+ btn.addEventListener("click",()=>{p.classList.toggle("hidden");btn.textContent=p.classList.contains("hidden")?"Open ♡":"Close"});
+ wrap.append(heading,document.createElement("br"),btn,p);list.append(wrap);
+});
+const locked=document.getElementById("locked"),content=document.getElementById("content"),back=document.getElementById("backBtn");
+document.getElementById("openBtn").addEventListener("click",()=>{locked.classList.add("hidden");content.classList.remove("hidden")});
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ back.classList.toggle("hidden",id==="home");
+}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+back.addEventListener("click",()=>showPage("home"));
+</script>
+</body>
+</html>
